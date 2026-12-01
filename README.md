@@ -1,133 +1,90 @@
-# 🚴‍♂️ AdventureWorks Sales Dashboard
+<div align="center">
 
-This Power BI dashboard offers an interactive and insightful view of AdventureWorks' sales performance across products, customers, categories, and regions. It is designed to support data-driven decision-making by presenting real-time KPIs and visual analytics.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/header-dark.svg">
+  <img src=".github/readme/header-light.svg" width="100%" alt="Project header">
+</picture>
 
----
+<sub><a href="#overview">Overview</a> · <a href="#dashboard-views">Views</a> · <a href="#revenue--orders">Insights</a> · <a href="#data-model">Data model</a> · <a href="#tech-stack">Tech stack</a> · <a href="#how-to-use">How to use</a></sub>
 
-## 📊 Overview
+</div>
 
-- **Total Revenue**: `$24.9M`
-- **Total Profit**: `$10.5M`
-- **Orders**: `25.2K`
-- **Return Rate**: `2.2%`
+## Overview
 
-### Key Highlights:
-- Monthly Revenue: `$1.83M` (↑ +3.31%)
-- Monthly Orders: `2,146` (↓ -0.88%)
-- Monthly Returns: `166` (↑ +1.78%)
+An interactive Power BI report on AdventureWorks sales across products, customers, categories and regions. It presents the main KPIs and the visuals behind them to support data-driven decisions.
 
----
+| Total revenue | Total profit | Orders | Return rate |
+| :---: | :---: | :---: | :---: |
+| **$24.9M** | **$10.5M** | **25.2K** | **2.2%** |
 
-## 📈 Revenue & Orders Insights
+Latest month: revenue **$1.83M** (+3.31%), orders **2,146** (-0.88%), returns **166** (+1.78%).
 
-- **Revenue Trending**: A steady upward trend since Jan 2020.
-- **Orders by Category**:
-  - Accessories: 17K
-  - Bikes: 13.9K
-  - Clothing: 7K
-- **Top Products by Orders**:
-  - Water Bottle - 30 oz.
-  - Sport Helmets (Red, Blue, Black)
-  - Road Tire Tube
+## Dashboard views
 
-- **Most Ordered Product Type**: `Tires and Tubes`
-- **Most Returned Product Type**: `Shorts`
+<img src="images/exec-dashboard.png" width="100%" alt="Executive dashboard">
 
----
+<table>
+<tr>
+<td width="50%"><b>Regional map</b><br><img src="images/map.png" alt="Regional sales map"></td>
+<td width="50%"><b>Product detail</b><br><img src="images/product-detail.png" alt="Product detail"></td>
+</tr>
+<tr>
+<td colspan="2"><b>Customer detail</b><br><img src="images/customer-detail.png" alt="Customer detail"></td>
+</tr>
+</table>
 
-## 🌍 Regional Sales Analysis
+## Revenue & orders
 
-Interactive map visualization highlighting regional performance across:
+- Revenue has trended steadily upward since January 2020.
+- Orders by category: Accessories 17K, Bikes 13.9K, Clothing 7K.
+- Top products by orders: Water Bottle 30 oz., Sport Helmets (red, blue, black) and Road Tire Tube.
+- Most ordered product type: Tires and Tubes. Most returned: Shorts.
 
-- **North America** (Highest: United States)
-- **Europe** (UK, Germany, France)
-- **Pacific** (Australia)
+## Regional sales
 
-> Filter buttons allow quick selection by continent.
+An interactive map highlights performance in North America (highest: United States), Europe (UK, Germany, France) and the Pacific (Australia), with filter buttons to jump between continents.
 
----
+## Product performance
 
-## 🛍️ Product Performance
+Example: **Water Bottle 30 oz.**
 
-**Selected Product Example**: `Water Bottle - 30 oz.`
+- Monthly orders 404 against a target of 438.
+- Monthly revenue $4,067 against a target of $4,292.
+- Monthly profit $2,546.
+- A price adjustment slider and metrics for orders, revenue, profit, returns and return %.
+- Profit grew 230.3% between June 2021 and June 2022.
 
-- Monthly Orders: `404` vs Target `438`
-- Monthly Revenue: `$4,067` vs Target `$4,292`
-- Monthly Profit: `$2,546` vs Target
-- Dynamic **Price Adjustment Slider**
-- Metrics Available:
-  - Orders
-  - Revenue
-  - Profit
-  - Returns
-  - Return %
+## Customer analysis
 
-📌 *Profit increased by 230.3% between Jun 2021 and Jun 2022.*
+- 17.4K unique customers, with an average revenue of $1,431 per customer.
+- Top customer: Mr. Maurice Shan, 6 orders and $12.4K revenue.
+- Demographics by income (low, average, high) and by occupation (professional, skilled manual, management).
 
----
+## Data model
 
-## 👥 Customer Analysis
+<img src="images/data-model.png" width="100%" alt="AdventureWorks star schema">
 
-- **Unique Customers**: `17.4K`
-- **Avg Revenue per Customer**: `$1,431`
-- **Top Customer**: `Mr. Maurice Shan`  
-  - Orders: 6  
-  - Revenue: `$12.4K`
+A star schema keeps the report fast, with relationships built on surrogate keys.
 
-### Demographics:
-- By **Income**: Low / Average / High
-- By **Occupation**: Professional / Skilled Manual / Management
+| Type | Tables |
+| --- | --- |
+| Fact | `Sales Data`, `Returns Data` |
+| Dimension | `Calendar Lookup`, `Customer Lookup`, `Territory Lookup`, `Product Lookup`, `Product Subcategory Lookup`, `Product Category Lookup`, `Rolling Calendar` |
 
----
+## Tech stack
 
-## 🧩 Data Model
+Power BI Desktop, DAX, Power Query (M) and star schema modeling.
 
-This report is built using a star schema for optimal performance.
+## How to use
 
-### Fact Tables:
-- `Sales Data`
-- `Returns Data`
-
-### Dimension Tables:
-- `Calendar Lookup`
-- `Customer Lookup`
-- `Territory Lookup`
-- `Product Lookup`
-- `Product Subcategory Lookup`
-- `Product Category Lookup`
-- `Rolling Calendar`
-
-> Relationships are established via surrogate keys to ensure consistency and efficient querying.
-
----
-
-## 🛠️ Tech Stack
-
-- **Power BI Desktop**
-- **DAX (Data Analysis Expressions)**
-- **Power Query (M)**
-- **Star Schema Modeling**
-
----
-
-## 📌 Future Enhancements
-
-- Predictive analytics for revenue forecasting
-- Customer segmentation via clustering
-- Inventory optimization suggestions
-- Mobile responsive version
-
----
-
-## 📥 How to Use
-
-1. Clone this repo.
-2. Open the `.pbix` file in Power BI Desktop.
+1. Clone the repository.
+2. Open `AdventureWorks Report_FINAL.pbix` in Power BI Desktop.
 3. Connect to your data source or use sample data.
-4. Customize visuals, measures, or filters as needed.
+4. Adjust visuals, measures or filters as needed.
 
----
+## Roadmap
 
-
-
-> © AdventureWorks | Built for business intelligence and strategic insights.
+- Revenue forecasting with predictive analytics
+- Customer segmentation with clustering
+- Inventory optimization suggestions
+- Mobile-responsive layout
